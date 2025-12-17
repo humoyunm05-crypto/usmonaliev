@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Auto Salon</title>
+  <style>
+    :root{
+      --primary:#0f172a;
+      --accent:#f59e0b;
+      --light:#f8fafc;
+      --gray:#64748b;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Arial, Helvetica, sans-serif}
+    body{background:var(--light);color:var(--primary)}
+
+    header{
+      background:linear-gradient(120deg,#020617,#0f172a);
+      color:white;
+      padding:20px 60px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      position:sticky;top:0;z-index:10
+    }
+    header h1{color:var(--accent)}
+    nav a{
+      color:white;text-decoration:none;margin-left:25px;font-weight:500
+    }
+    nav a:hover{color:var(--accent)}
+
+    .hero{
+      height:90vh;
+      background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display:flex;align-items:center;justify-content:center;
+      position:relative
+    }
+    .hero::after{
+      content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)
+    }
+    .hero-content{
+      position:relative;color:white;text-align:center;max-width:700px
+    }
+    .hero-content h2{font-size:48px;margin-bottom:20px}
+    .hero-content p{font-size:18px;margin-bottom:30px}
+    .btn{
+      background:var(--accent);color:black;padding:14px 28px;border:none;
+      border-radius:30px;font-weight:bold;cursor:pointer
+    }
+
+    section{padding:80px 60px}
+    .section-title{text-align:center;margin-bottom:50px}
+    .section-title h3{font-size:36px}
+    .section-title p{color:var(--gray)}
+
+    .cars{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px
+    }
+    .car{
+      background:white;border-radius:18px;overflow:hidden;
+      box-shadow:0 10px 25px rgba(0,0,0,.08);
+      transition:.3s
+    }
+    .car:hover{transform:translateY(-8px)}
+    .car img{width:100%;height:200px;object-fit:cover}
+    .car-info{padding:20px}
+    .car-info h4{margin-bottom:10px}
+    .price{color:var(--accent);font-size:20px;font-weight:bold}
+
+    .about{
+      display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center
+    }
+    .about img{width:100%;border-radius:20px}
+
+    .contact{
+      background:var(--primary);color:white;border-radius:25px;padding:50px
+    }
+    .contact form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .contact input,.contact textarea{
+      padding:14px;border-radius:12px;border:none
+    }
+    .contact textarea{grid-column:1/3;resize:none}
+
+    footer{
+      text-align:center;padding:25px;color:var(--gray)
+    }
+
+    @media(max-width:900px){
+      .about{grid-template-columns:1fr}
+      header{padding:20px}
+      section{padding:60px 20px}
+      .contact form{grid-template-columns:1fr}
+      .contact textarea{grid-column:1}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>AutoLux</h1>
+  <nav>
+    <a href="#cars">Avtomobillar</a>
+    <a href="#about">Biz haqimizda</a>
+    <a href="#contact">Aloqa</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h2>Premium Avtomobillar Saloni</h2>
+    <p>Ishonchli, sifatli va zamonaviy avtomobillar — qulay shartlar bilan</p>
+    <button class="btn" onclick="scrollToCars()">Katalogni ko‘rish</button>
+  </div>
+</section>
+
+<section id="cars">
+  <div class="section-title">
+    <h3>Mavjud avtomobillar</h3>
+    <p>Eng ommabop va ishonchli modellar</p>
+  </div>
+  <div class="cars" id="carList"></div>
+</section>
+
+<section id="about">
+  <div class="section-title">
+    <h3>Biz haqimizda</h3>
+  </div>
+  <div class="about">
+    <div>
+      <p>AutoLux — premium va o‘rta segment avtomobillarini sotishga ixtisoslashgan zamonaviy avtosalon. Biz mijozlarimizga shaffof hujjatlar, halol narxlar va kafolatlangan sifatni taqdim etamiz.</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=800&q=80" />
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <div class="section-title">
+      <h3>Aloqa</h3>
+      <p>Biz bilan bog‘laning</p>
+    </div>
+    <form onsubmit="sendMessage(event)">
+      <input type="text" placeholder="Ismingiz" required />
+      <input type="tel" placeholder="Telefon raqam" required />
+      <textarea rows="5" placeholder="Xabaringiz"></textarea>
+      <button class="btn" type="submit">Yuborish</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © 2025 AutoLux. Barcha huquqlar himoyalangan.
+</footer>
+
+<script>
+  const cars = [
+    {name:'Toyota Camry 2023',price:'28 000 $',img:'https://images.unsplash.com/photo-1619767886558-efdc259cde1b?auto=format&fit=crop&w=800&q=80'},
+    {name:'Chevrolet Malibu',price:'24 500 $',img:'https://images.unsplash.com/photo-1603386329225-868f9b1c1d75?auto=format&fit=crop&w=800&q=80'},
+    {name:'BMW X5',price:'55 000 $',img:'https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=800&q=80'}
+  ];
+
+  const carList=document.getElementById('carList');
+  cars.forEach(c=>{
+    carList.innerHTML+=`
+      <div class="car">
+        <img src="${c.img}" />
+        <div class="car-info">
+          <h4>${c.name}</h4>
+          <div class="price">${c.price}</div>
+        </div>
+      </div>`;
+  });
+
+  function scrollToCars(){
+    document.getElementById('cars').scrollIntoView({behavior:'smooth'});
+  }
+
+  function sendMessage(e){
+    e.preventDefault();
+    alert('Xabaringiz yuborildi! Tez orada bog‘lanamiz.');
+  }
+</script>
+
+</body>
+</html>
